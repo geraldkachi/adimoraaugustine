@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Dark mode is switched by adding the "dark" class to <html> (see ThemeToggle.jsx) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-accent: #0a5cff;
+  --color-accent-dark: #4d8bff;
+  --color-ink: #0b0d12;
+  --color-paper: #ffffff;
+  --color-night: #0b0d12;
+  --color-night-2: #12151c;
+  --color-night-card: #141821;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { overflow-x: clip; }
+
+@keyframes slide { to { transform: translateX(-50%); } }
+.marquee { animation: slide 38s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee { animation: none; flex-wrap: wrap; width: auto; }
+}
